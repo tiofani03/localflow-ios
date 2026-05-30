@@ -1,4 +1,0 @@
-module Localflow {
-    header "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/Localflow-Swift.h"
-    requires objc
-}

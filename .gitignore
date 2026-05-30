@@ -1,8 +1,19 @@
+# macOS
 .DS_Store
+
+# Build directories
+.build/
+**/.build/
 /.build
 /Packages
-xcuserdata/
+Packages/
 DerivedData/
+
+# Xcode / SwiftPM
+xcuserdata/
 .swiftpm/configuration/registries.json
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
+
+# Other
 .netrc
+.idea
