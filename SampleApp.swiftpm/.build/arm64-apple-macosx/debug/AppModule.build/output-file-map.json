@@ -1,0 +1,17 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/master.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/App.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/App.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/App.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/App~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/App.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/ContentView.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/ContentView.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/ContentView.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/ContentView~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/AppModule.build/ContentView.swiftdeps"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "": {
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/master.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Data/Cache/DiskCache.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/DiskCache.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/DiskCache.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/DiskCache~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/DiskCache.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Data/Cache/MemoryCache.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/MemoryCache.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/MemoryCache.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/MemoryCache~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/MemoryCache.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Data/Models/LanguageInfo.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageInfo.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageInfo.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageInfo~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageInfo.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Data/Network/LocalflowApi.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowApi.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowApi.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowApi~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowApi.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Domain/LanguageResolver.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageResolver.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageResolver.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageResolver~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LanguageResolver.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Domain/SyncManager.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/SyncManager.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/SyncManager.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/SyncManager~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/SyncManager.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Domain/TranslationProvider.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/TranslationProvider.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/TranslationProvider.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/TranslationProvider~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/TranslationProvider.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/Localflow.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/Localflow.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/Localflow.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/Localflow~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/Localflow.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/LocalflowConfig.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowConfig.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowConfig.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowConfig~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowConfig.swiftdeps"
+  },
+  "/Users/tiofani/IdeaProjects/localization/localflow-ios/Sources/Localflow/LocalflowError.swift": {
+    "dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowError.d",
+    "object": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowError.swift.o",
+    "swiftmodule": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowError~partial.swiftmodule",
+    "swift-dependencies": "/Users/tiofani/IdeaProjects/localization/localflow-ios/SampleApp.swiftpm/.build/arm64-apple-macosx/debug/Localflow.build/LocalflowError.swiftdeps"
+  }
+}
