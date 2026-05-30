@@ -11,7 +11,7 @@ The **Locaflow iOS SDK** is a lightweight, efficient, and reactive localization 
 ## Documentation
 
 For full integration guides, configuration options, and API references, please visit our official documentation:
-[Locaflow iOS Documentation](http://localhost:3000/docs/ios-sdk/quickstart)
+[Locaflow iOS Documentation](https://localflow-1085648460092.asia-southeast2.run.app/docs/mobile-sdk/ios-sdk/quickstart)
 
 ## Installation
 
@@ -20,7 +20,7 @@ The SDK is available via **Swift Package Manager (SPM)**.
 Add the following dependency to your `Package.swift` or directly via Xcode:
 ```swift
 dependencies: [
-    .package(url: "https://github.com/locaflow/localflow-ios.git", from: "1.0.0")
+    .package(url: "https://github.com/tiofani03/localflow-ios.git", from: "1.0.0")
 ]
 ```
 
@@ -33,7 +33,7 @@ import Localflow
 
 let config = try! LocalflowConfig(
     apiKey: "YOUR_API_KEY",
-    baseUrl: "https://api.locaflow.com",
+    baseUrl: "https://localflow-1085648460092.asia-southeast2.run.app",
     fallbackFileName: "localflow_fallback.json" // Load from Bundle before network sync
 )
 Localflow.shared.initialize(config: config)
