@@ -33,14 +33,47 @@ import Localflow
 
 let config = try! LocalflowConfig(
     apiKey: "YOUR_API_KEY",
-    baseUrl: "https://api.locaflow.com"
+    baseUrl: "https://api.locaflow.com",
+    fallbackFileName: "localflow_fallback.json" // Load from Bundle before network sync
 )
 Localflow.shared.initialize(config: config)
 ```
 
-Read strings directly:
+### SwiftUI Integration
+
+For SwiftUI, wrap your root view in `LocalflowProvider` and use our native text helpers for automatic updates and HTML rendering:
+
 ```swift
-let greeting = Localflow.shared.getString("home.greeting")
+import SwiftUI
+import Localflow
+
+@main
+struct MyApp: App {
+    var body: some Scene {
+        WindowGroup {
+            LocalflowProvider {
+                ContentView()
+            }
+        }
+    }
+}
+
+struct ContentView: View {
+    @EnvironmentObject private var i18n: LocalflowState
+
+    var body: some View {
+        VStack {
+            // Render basic HTML tags like <b> and <i> using native OS components
+            LocalflowHtmlText("home.title")
+            
+            // Format strings with named placeholders e.g., "Hello {name}"
+            LocalflowHtmlText("home.subtitle", namedArgs: ["name": "Alice"])
+            
+            // Or get the raw string directly
+            Text(i18n.string("login.button"))
+        }
+    }
+}
 ```
 
 ## License

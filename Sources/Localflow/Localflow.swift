@@ -116,6 +116,17 @@ public class Localflow: @unchecked Sendable {
         return String(format: raw, arguments: arguments)
     }
     
+    /// Get translated text replacing {placeholder} values with namedArgs.
+    public func getString(_ key: String, namedArgs: [String: Any]) async throws -> String {
+        var raw = try await getString(key)
+        if !namedArgs.isEmpty {
+            for (k, v) in namedArgs {
+                raw = raw.replacingOccurrences(of: "{\(k)}", with: "\(v)")
+            }
+        }
+        return raw
+    }
+    
     /// Sets the active language code explicitly (e.g. "id" or "en").
     public func setLanguage(_ code: String) async throws {
         try requireInitialized()
@@ -169,6 +180,17 @@ public class Localflow: @unchecked Sendable {
             return Empty().eraseToAnyPublisher()
         }
         return provider.$currentLanguage.eraseToAnyPublisher()
+    }
+    
+    /// Expose a publisher of the available languages list.
+    public func observeAvailableLanguages() throws -> AnyPublisher<[LanguageInfo], Never> {
+        try requireInitialized()
+        guard let sync = syncManager else {
+            return Empty().eraseToAnyPublisher()
+        }
+        return sync.$metadata
+            .map { $0?.availableLanguages ?? [] }
+            .eraseToAnyPublisher()
     }
     
     public func getVersion() throws -> Int? {

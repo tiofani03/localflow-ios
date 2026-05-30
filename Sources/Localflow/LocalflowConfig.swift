@@ -9,6 +9,8 @@ public struct LocalflowConfig {
     public let connectTimeoutMs: TimeInterval
     public let readTimeoutMs: TimeInterval
     public let logLevel: LogLevel
+    public let fallbackFileName: String?
+    public let fallbackBundle: Bundle
     
     public enum LogLevel {
         case none
@@ -24,7 +26,9 @@ public struct LocalflowConfig {
         enableAutoSync: Bool = true,
         connectTimeoutMs: TimeInterval = 30_000,
         readTimeoutMs: TimeInterval = 30_000,
-        logLevel: LogLevel = .none
+        logLevel: LogLevel = .none,
+        fallbackFileName: String? = nil,
+        fallbackBundle: Bundle = .main
     ) throws {
         guard apiKey.hasPrefix("loc_live_") else {
             throw LocalflowError.configurationError("API key must start with 'loc_live_'")
@@ -41,5 +45,7 @@ public struct LocalflowConfig {
         self.connectTimeoutMs = max(0, connectTimeoutMs)
         self.readTimeoutMs = max(0, readTimeoutMs)
         self.logLevel = logLevel
+        self.fallbackFileName = fallbackFileName
+        self.fallbackBundle = fallbackBundle
     }
 }

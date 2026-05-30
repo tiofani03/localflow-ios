@@ -9,11 +9,14 @@ struct SampleApp: App {
         // Make sure you have a Localflow server running or use a real hosted API key
         do {
             let config = try LocalflowConfig(
-                apiKey: "loc_live_demo_key",
-                baseUrl: "http://localhost:3000",
-                defaultLanguage: "en",
+                apiKey: "loc_live_6ae08dd90137d37c8c893598d8eb84cdff6b7deeef5864e192becc446b3e82cc",
+                baseUrl: "https://localflow-1085648460092.asia-southeast2.run.app/",
+                defaultLanguage: "id",
                 syncIntervalMs: 60000,
-                enableAutoSync: true
+                enableAutoSync: true,
+                logLevel: .verbose,
+                fallbackFileName: "localflow_fallback.json",
+                fallbackBundle: .main
             )
             Localflow.shared.initialize(config: config)
         } catch {
@@ -23,7 +26,9 @@ struct SampleApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            LocalflowProvider {
+                ContentView()
+            }
         }
     }
 }

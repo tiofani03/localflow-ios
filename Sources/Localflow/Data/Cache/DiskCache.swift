@@ -50,4 +50,19 @@ actor DiskCache {
     func clear() {
         try? fileManager.removeItem(at: cacheURL)
     }
+    
+    func loadFallbackFromBundle(fileName: String, bundle: Bundle) -> [String: [String: String]]? {
+        guard let bundleURL = bundle.url(forResource: fileName, withExtension: nil) else {
+            return nil
+        }
+        do {
+            let data = try Data(contentsOf: bundleURL)
+            let decoder = JSONDecoder()
+            let translations = try decoder.decode([String: [String: String]].self, from: data)
+            return translations
+        } catch {
+            print("Localflow: Error loading fallback from bundle: \(error)")
+            return nil
+        }
+    }
 }

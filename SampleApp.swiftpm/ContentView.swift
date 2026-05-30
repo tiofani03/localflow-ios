@@ -1,74 +1,22 @@
 import SwiftUI
-import Combine
 import Localflow
 
-// A basic observable wrapper around Localflow
-class TranslationManager: ObservableObject {
-    static let shared = TranslationManager()
-    
-    @Published var translations: [String: String] = [:]
-    @Published var currentLanguage: String = "en"
-    @Published var availableLanguages: [LanguageInfo] = []
-    
-    private var cancellables = Set<AnyCancellable>()
-    
-    private init() {
-        do {
-            try Localflow.shared.observeTranslations()
-                .receive(on: DispatchQueue.main)
-                .assign(to: &$translations)
-                
-            try Localflow.shared.observeLanguage()
-                .receive(on: DispatchQueue.main)
-                .assign(to: &$currentLanguage)
-                
-            // Simulate fetching languages every time translations update
-            try Localflow.shared.observeTranslations()
-                .receive(on: DispatchQueue.main)
-                .sink { [weak self] _ in
-                    self?.availableLanguages = (try? Localflow.shared.getAvailableLanguages()) ?? []
-                }
-                .store(in: &cancellables)
-                
-        } catch {
-            print("TranslationManager init error: \\(error)")
-        }
-    }
-    
-    func t(_ key: String) -> String {
-        return translations[key] ?? key
-    }
-    
-    func switchLanguage(_ code: String) {
-        Task {
-            try? await Localflow.shared.setLanguage(code)
-        }
-    }
-    
-    func syncNow() {
-        Task {
-            try? await Localflow.shared.sync()
-        }
-    }
-}
-
 struct ContentView: View {
-    @StateObject private var i18n = TranslationManager.shared
+    @EnvironmentObject private var i18n: LocalflowState
     
     var body: some View {
         NavigationView {
             VStack(spacing: 30) {
                 
                 VStack(spacing: 10) {
-                    Text(i18n.t("home.greeting"))
+                    LocalflowHtmlText("home.title")
                         .font(.largeTitle)
-                        .fontWeight(.bold)
+                        .padding(.top, 40)
                     
-                    Text(i18n.t("home.subtitle"))
+                    LocalflowHtmlText("home.subtitle", namedArgs: ["name": "Locaflow User", "app": "iOS SDK"])
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }
-                .padding(.top, 40)
                 
                 Divider()
                 
@@ -84,13 +32,14 @@ struct ContentView: View {
                             .foregroundColor(.blue)
                     }
                     
+                    let _ = print("ContentView: Rendering with \\(i18n.availableLanguages.count) languages")
                     if !i18n.availableLanguages.isEmpty {
                         HStack {
                             Text("Switch:")
                             Spacer()
                             ForEach(i18n.availableLanguages, id: \.code) { lang in
                                 Button(action: {
-                                    i18n.switchLanguage(lang.code)
+                                    Task { try? await Localflow.shared.setLanguage(lang.code) }
                                 }) {
                                     Text(lang.code.uppercased())
                                         .padding(.horizontal, 12)
@@ -111,7 +60,15 @@ struct ContentView: View {
                 Spacer()
                 
                 Button(action: {
-                    i18n.syncNow()
+                    Task { 
+                        print("ContentView: Force Sync Button Pressed!")
+                        do {
+                            try await Localflow.shared.forceSync()
+                            print("ContentView: Force Sync Completed!")
+                        } catch {
+                            print("ContentView: Force Sync Failed with error: \\(error)")
+                        }
+                    }
                 }) {
                     HStack {
                         Image(systemName: "arrow.triangle.2.circlepath")
@@ -126,11 +83,13 @@ struct ContentView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 20)
             }
-            .navigationTitle(i18n.t("app.title"))
+            .navigationTitle(i18n.string("login_text_welcome_back"))
         }
     }
 }
 
 #Preview {
-    ContentView()
+    LocalflowProvider {
+        ContentView()
+    }
 }

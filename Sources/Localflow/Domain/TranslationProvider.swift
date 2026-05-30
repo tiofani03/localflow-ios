@@ -1,7 +1,7 @@
 import Foundation
 import Combine
 
-class TranslationProvider {
+class TranslationProvider: @unchecked Sendable {
     private let memoryCache: MemoryCache
     
     @Published private(set) var currentLanguage: String
@@ -13,8 +13,11 @@ class TranslationProvider {
     }
     
     func setLanguage(_ code: String) async {
-        currentLanguage = code
-        activeTranslations = await memoryCache.getTranslations(for: code)
+        let translations = await memoryCache.getTranslations(for: code)
+        await MainActor.run {
+            self.currentLanguage = code
+            self.activeTranslations = translations
+        }
     }
     
     func getString(_ key: String) async -> String {

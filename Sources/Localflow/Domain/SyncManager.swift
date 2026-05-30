@@ -40,14 +40,22 @@ class SyncManager: @unchecked Sendable {
         Task {
             if let payload = await diskCache.load() {
                 await memoryCache.setTranslations(payload.translations)
-                metadata = payload.metadata
+                await MainActor.run {
+                    self.metadata = payload.metadata
+                }
                 onTranslationsChanged.send()
+            } else if let fallbackFile = config.fallbackFileName {
+                if let fallbackData = await diskCache.loadFallbackFromBundle(fileName: fallbackFile, bundle: config.fallbackBundle) {
+                    await memoryCache.setTranslations(fallbackData)
+                    onTranslationsChanged.send()
+                }
             }
         }
     }
     
     func sync(force: Bool) async {
         let currentETag = force ? nil : eTag
+        print("SyncManager: Starting sync. force=\(force), using eTag=\(currentETag ?? "nil")")
         
         do {
             let result = try await api.fetchTranslations(eTag: currentETag)
@@ -57,12 +65,19 @@ class SyncManager: @unchecked Sendable {
             }
             
             if let payload = result.payload {
+                print("SyncManager: Received new payload with \(payload.metadata.availableLanguages.count) languages")
                 try await diskCache.save(payload: payload)
                 await memoryCache.setTranslations(payload.translations)
-                self.metadata = payload.metadata
+                await MainActor.run {
+                    self.metadata = payload.metadata
+                }
                 onTranslationsChanged.send()
+                print("SyncManager: Cache and metadata updated successfully")
+            } else {
+                print("SyncManager: Result payload was nil (likely 304 Not Modified)")
             }
         } catch {
+            print("SyncManager: Sync Failed! Error: \(error)")
             if config.logLevel != .none {
                 print("Localflow Sync Error: \(error.localizedDescription)")
             }
